@@ -1,3 +1,11 @@
+//go:build !nodocker
+
+// The "upgrade labmouse" command drives a local Docker daemon through
+// pkg/docker, which links the Docker client (github.com/docker/docker,
+// github.com/moby/moby) into the binary. Build with "-tags nodocker" to
+// leave the command and the Docker client out, e.g. for images that have
+// no Docker daemon and must not ship Docker client code.
+
 package cmd
 
 import (

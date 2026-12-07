@@ -7,7 +7,10 @@ COMMIT := $(shell git rev-parse --short HEAD)
 BIN_PATH:=$(shell rm -rf jcli && which jcli)
 # CHANGE_LOG := $(shell echo -n "$(shell hub release show $(shell hub release --include-drafts -L 1))" | base64)
 VERSION := dev-$(shell git describe --tags $(shell git rev-list --tags --max-count=1))
-BUILDFLAGS = -ldflags "-X github.com/linuxsuren/cobra-extension/version.version=$(VERSION) \
+# GO_TAGS passes Go build tags, e.g. "make build GO_TAGS=nodocker" leaves out
+# the Docker client and the "upgrade labmouse" command that needs it.
+GO_TAGS ?=
+BUILDFLAGS = -tags "$(GO_TAGS)" -ldflags "-X github.com/linuxsuren/cobra-extension/version.version=$(VERSION) \
 	-X github.com/linuxsuren/cobra-extension/version.commit=$(COMMIT) \
 	-X github.com/linuxsuren/cobra-extension/version.date=$(shell date +'%Y-%m-%d')"
 MAIN_SRC_FILE = main.go

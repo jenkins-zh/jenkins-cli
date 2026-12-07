@@ -92,6 +92,16 @@ Here are other package managers:
 
 See more about [how to download jcli](docs/book/en/download.md). You can find the download details [from here](https://tooomm.github.io/github-release-stats/?username=jenkins-zh&repository=jenkins-cli).
 
+### Build without the Docker client
+
+`jcli upgrade labmouse` starts Jenkins through a local Docker daemon, so the default build links the Docker client. If you run `jcli` where there is no Docker daemon, such as in a container image, build it without that command and without the Docker client:
+
+```shell
+go build -tags nodocker -o jcli .
+# or
+make build GO_TAGS=nodocker
+```
+
 ## Get started
 
 Read the [official document](http://jcli.jenkins-zh.cn/) for more details on how to use `jcli`.
