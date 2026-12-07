@@ -2,6 +2,7 @@ package client
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
 	"io"
 	"io/ioutil"
@@ -173,7 +174,7 @@ func (p *PluginManager) installPluginsWithoutVersion(plugins string) (err error)
 	if response != nil && response.StatusCode == 400 {
 		if errMsg, ok := response.Header["X-Error"]; ok {
 			for _, msg := range errMsg {
-				err = fmt.Errorf(msg)
+				err = errors.New(msg)
 			}
 		} else {
 			err = fmt.Errorf("cannot found plugins %s", plugins)

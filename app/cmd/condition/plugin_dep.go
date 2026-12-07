@@ -40,7 +40,7 @@ func NewChecker(jenkins *appCfg.JenkinsServer, roundTripper http.RoundTripper, p
 // FindPlugin find a plugin by name
 func (p *PluginDepCheck) FindPlugin(name string) (plugin *client.InstalledPlugin, err error) {
 	if plugin, err = p.client.FindInstalledPlugin(name); err == nil && plugin == nil {
-		err = fmt.Errorf(fmt.Sprintf("lack of plugin %s", name))
+		err = fmt.Errorf("lack of plugin %s", name)
 	}
 	return
 }

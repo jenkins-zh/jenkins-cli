@@ -1,6 +1,8 @@
 # Official documentation at http://goreleaser.com
+version: 2
 builds:
-- env:
+- id: jcli
+  env:
   - CGO_ENABLED=0
   binary: jcli
   goarch:
@@ -23,19 +25,50 @@ builds:
     - -X github.com/linuxsuren/cobra-extension/version.date={{.Date}}
     - -w
     - -s
+# Same jcli without "upgrade labmouse" and the Docker client (-tags nodocker),
+# for places with no Docker daemon such as container images.
+- id: jcli-nodocker
+  env:
+  - CGO_ENABLED=0
+  binary: jcli
+  flags:
+    - -tags=nodocker
+    - -trimpath
+  goarch:
+    - amd64
+    - arm64
+  goos:
+    - linux
+    - darwin
+  ldflags:
+    - -X github.com/linuxsuren/cobra-extension/version.version={{.Version}}
+    - -X github.com/linuxsuren/cobra-extension/version.commit={{.ShortCommit}}
+    - -X github.com/linuxsuren/cobra-extension/version.date={{.Date}}
+    - -w
+    - -s
 dist: release
 archives:
-- name_template: "{{ .Binary }}-{{ .Os }}-{{ .Arch }}"
+- id: jcli
+  ids:
+    - jcli
+  name_template: "{{ .Binary }}-{{ .Os }}-{{ .Arch }}"
   format_overrides:
     - goos: windows
-      format: zip
+      formats: [zip]
+  files:
+    - README.md
+    - README-zh.md
+- id: jcli-nodocker
+  ids:
+    - jcli-nodocker
+  name_template: "{{ .Binary }}-nodocker-{{ .Os }}-{{ .Arch }}"
   files:
     - README.md
     - README-zh.md
 checksum:
   name_template: 'checksums.txt'
 snapshot:
-  name_template: "{{ .Tag }}-next-{{.ShortCommit}}"
+  version_template: "{{ .Tag }}-next-{{.ShortCommit}}"
 changelog:
   sort: asc
   filters:
