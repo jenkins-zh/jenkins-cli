@@ -39,7 +39,7 @@ func (o *PluginOptions) FindPlugin(name string) (plugin *client.InstalledPlugin,
 	}
 	getCurrentJenkinsAndClient(&(jClient.JenkinsCore))
 	if plugin, err = jClient.FindInstalledPlugin(name); err == nil && plugin == nil {
-		err = fmt.Errorf(fmt.Sprintf("lack of plugin %s", name))
+		err = fmt.Errorf("lack of plugin %s", name)
 	}
 	return
 }
